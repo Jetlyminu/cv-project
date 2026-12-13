@@ -760,7 +760,7 @@
     </div>
 
     <div class="topbar-controls">
-      <button id="openScoreBtn" class="score-pill score-good" type="button" title="Open ATS Audit & Job Keyword Matcher">
+      <button id="openScoreBtn" class="score-pill score-low" type="button" title="Open ATS Audit & Job Keyword Matcher">
         <span>ATS Score: <strong id="headerScoreValue">0%</strong></span>
       </button>
       <button id="exportTxtBtn" class="btn btn-sm" type="button" title="Download plain-text ATS version">
@@ -783,7 +783,7 @@
       <div class="editor-toolbar">
         <span class="editor-toolbar-title">Content &amp; Sections</span>
         <div style="display:flex; gap:6px;">
-          <button id="loadSampleBtn" class="btn btn-sm btn-ghost" type="button">Load Jetly Minu Sample</button>
+          <button id="loadSampleBtn" class="btn btn-sm btn-ghost" type="button">Load a Sample</button>
           <button id="clearAllBtn" class="btn btn-sm btn-danger-soft" type="button">Clear</button>
         </div>
       </div>
@@ -798,31 +798,31 @@
           <div class="field-grid">
             <div class="field-group full">
               <label for="fullName">Full Name</label>
-              <input id="fullName" type="text" placeholder="e.g. Jetly Minu" />
+              <input id="fullName" type="text" placeholder="e.g. Alex Morgan" />
             </div>
             <div class="field-group full">
               <label for="headline">Target Role / Title</label>
-              <input id="headline" type="text" placeholder="e.g. Electronics and Communication Engineer" />
+              <input id="headline" type="text" placeholder="e.g. Electronics & Embedded Systems Engineer" />
             </div>
             <div class="field-group">
               <label for="email">Email</label>
-              <input id="email" type="email" placeholder="jetlyminu@gmail.com" />
+              <input id="email" type="email" placeholder="name@example.com" />
             </div>
             <div class="field-group">
               <label for="phone">Phone</label>
-              <input id="phone" type="tel" placeholder="+91 8943206090" />
+              <input id="phone" type="tel" placeholder="+91 9876543210" />
             </div>
             <div class="field-group">
               <label for="location">Location (City, State/Country)</label>
-              <input id="location" type="text" placeholder="Kerala, India" />
+              <input id="location" type="text" placeholder="City, Country" />
             </div>
             <div class="field-group">
               <label for="linkedin">LinkedIn URL</label>
-              <input id="linkedin" type="url" placeholder="linkedin.com/in/jetlyminu" />
+              <input id="linkedin" type="url" placeholder="linkedin.com/in/username" />
             </div>
             <div class="field-group full">
               <label for="portfolio">Portfolio / GitHub / Website</label>
-              <input id="portfolio" type="url" placeholder="github.com/Jetlyminu" />
+              <input id="portfolio" type="url" placeholder="github.com/username" />
             </div>
           </div>
         </div>
@@ -837,7 +837,7 @@
         <div class="accordion-body">
           <div class="field-group full">
             <label for="summary">Summary (2–4 concise sentences with core keywords)</label>
-            <textarea id="summary" rows="4" placeholder="Electronics and Communication Engineer with experience in Python development, embedded systems, and IoT solutions..."></textarea>
+            <textarea id="summary" rows="4" placeholder="Summarize your technical background, core skills, and measurable impact..."></textarea>
             <p class="helper-note">Tip: Mirror exact terms from the job description without keyword stuffing.</p>
           </div>
         </div>
@@ -979,7 +979,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "atsforge_resume_jetlyminu_v1";
+    const STORAGE_KEY = "atsforge_resume_blank_init_v1";
 
     const JETLYMINU_SAMPLE = {
       personal: {
@@ -1088,7 +1088,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(JETLYMINU_SAMPLE);
+        if (!raw) return structuredClone(EMPTY_DATA);
         const parsed = JSON.parse(raw);
         return {
           ...structuredClone(EMPTY_DATA),
@@ -1096,7 +1096,7 @@
           personal: { ...EMPTY_DATA.personal, ...(parsed.personal || {}) }
         };
       } catch {
-        return structuredClone(JETLYMINU_SAMPLE);
+        return structuredClone(EMPTY_DATA);
       }
     }
 
@@ -1175,7 +1175,7 @@
             </div>
             <div class="field-group full">
               <label>Location</label>
-              <input type="text" data-exp="${idx}" data-field="location" value="${esc(item.location)}" placeholder="Kerala, India" />
+              <input type="text" data-exp="${idx}" data-field="location" value="${esc(item.location)}" placeholder="City, Country" />
             </div>
             <div class="field-group full">
               <label>Achievement Bullets (one per line)</label>
@@ -1217,7 +1217,7 @@
           <div class="field-grid">
             <div class="field-group full">
               <label>Degree / Program</label>
-              <input type="text" data-edu="${idx}" data-field="degree" value="${esc(item.degree)}" placeholder="B.Tech - Electronics and Communication Engineering" />
+              <input type="text" data-edu="${idx}" data-field="degree" value="${esc(item.degree)}" placeholder="Degree / Program Name" />
             </div>
             <div class="field-group">
               <label>Institution</label>
@@ -1229,7 +1229,7 @@
             </div>
             <div class="field-group full">
               <label>Location</label>
-              <input type="text" data-edu="${idx}" data-field="location" value="${esc(item.location)}" placeholder="Thiruvananthapuram, India" />
+              <input type="text" data-edu="${idx}" data-field="location" value="${esc(item.location)}" placeholder="City, Country" />
             </div>
             <div class="field-group full">
               <label>Minor / GPA / Honors / Relevant Coursework</label>
@@ -1319,7 +1319,7 @@
             </div>
             <div class="field-group full">
               <label>Date / Repository / Demo Link</label>
-              <input type="text" data-proj="${idx}" data-field="link" value="${esc(proj.link)}" placeholder="Mar 2025 or github.com/Jetlyminu/repo" />
+              <input type="text" data-proj="${idx}" data-field="link" value="${esc(proj.link)}" placeholder="Mar 2025 or github.com/username/repo" />
             </div>
             <div class="field-group full">
               <label>Key Highlights (one per line)</label>
@@ -1361,7 +1361,7 @@
           <div class="field-grid">
             <div class="field-group full">
               <label>Certification / Training Name</label>
-              <input type="text" data-cert="${idx}" data-field="name" value="${esc(cert.name)}" placeholder="Embedded Programming and IoT" />
+              <input type="text" data-cert="${idx}" data-field="name" value="${esc(cert.name)}" placeholder="Certification or Training Title" />
             </div>
             <div class="field-group">
               <label>Issuing Organization</label>
@@ -1795,7 +1795,7 @@
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const baseName = (state.personal.fullName || "jetly-minu")
+      const baseName = (state.personal.fullName || "resume")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-+|-+$/g, "") || "resume";
