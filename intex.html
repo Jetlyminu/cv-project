@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITPC atsfriendly cv maker</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --radius: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-sheet: 0 12px 32px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 60px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .score-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .score-good {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .score-mid {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .score-low {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-danger-soft {
+      border-color: #fecaca;
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 5px 9px;
+      font-size: 0.76rem;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Mobile View Switcher */
+    .mobile-tabs {
+      display: none;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      gap: 8px;
+    }
+
+    .mobile-tabs button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .mobile-tabs button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(380px, 460px) 1fr;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* Left Editor Column */
+    .editor-pane {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: calc(100vh - 60px);
+      padding: 16px 18px 48px;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .editor-toolbar-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+    }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      background: var(--bg-panel);
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg-subtle);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-header:hover {
+      background: #f1f5f9;
+    }
+
+    .accordion-body {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+
+    .accordion.open .accordion-body {
+      display: block;
+    }
+
+    .accordion-chevron {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      transition: transform 0.15s ease;
+    }
+
+    .accordion.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    textarea,
+    select.form-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+      background: #fff;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select.form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 7px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .item-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .item-card-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .helper-note {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Right Preview Column */
+    .preview-pane {
+      overflow-y: auto;
+      max-height: calc(100vh - 60px);
+      padding: 20px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .preview-bar {
+      width: 100%;
+      max-width: 794px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .preview-controls-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-panel);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    /* Strict ATS Resume Document Sheet */
+    .resume-sheet {
+      width: 100%;
+      max-width: 794px;
+      min-height: 1123px;
+      flex-shrink: 0;
+      background: #ffffff;
+      color: #111111;
+      padding: 42px 48px;
+      box-shadow: var(--shadow-sheet);
+      border: 1px solid #e5e7eb;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.38;
+      text-align: left;
+    }
+
+    .resume-sheet.size-letter {
+      max-width: 816px;
+    }
+
+    .resume-sheet.font-arial {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .resume-sheet.font-calibri {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+    }
+
+    .resume-sheet.font-georgia {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .resume-sheet.font-times {
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .resume-sheet.compact {
+      padding: 32px 40px;
+      font-size: 10pt;
+      line-height: 1.32;
+    }
+
+    .res-header {
+      border-bottom: 1.5px solid #111111;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .res-name {
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #000000;
+      margin-bottom: 3px;
+    }
+
+    .res-headline {
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #222222;
+      margin-bottom: 5px;
+    }
+
+    .res-contact {
+      font-size: 9.5pt;
+      color: #222222;
+      word-break: break-word;
+    }
+
+    .res-section {
+      margin-top: 13px;
+    }
+
+    .res-section-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #000000;
+      border-bottom: 1px solid #333333;
+      padding-bottom: 2px;
+      margin-bottom: 7px;
+      break-after: avoid;
+    }
+
+    .res-summary {
+      font-size: 10pt;
+      color: #111111;
+    }
+
+    .res-entry {
+      margin-bottom: 9px;
+      break-inside: avoid;
+    }
+
+    .res-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .res-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .res-entry-role {
+      font-weight: 700;
+      font-size: 10.2pt;
+      color: #000000;
+    }
+
+    .res-entry-date {
+      font-size: 9.5pt;
+      color: #222222;
+      white-space: nowrap;
+    }
+
+    .res-entry-sub {
+      font-size: 9.8pt;
+      color: #222222;
+      margin-bottom: 3px;
+    }
+
+    .res-bullets {
+      padding-left: 18px;
+      margin-top: 3px;
+    }
+
+    .res-bullets li {
+      margin-bottom: 2.5px;
+      font-size: 9.8pt;
+    }
+
+    .res-skill-line {
+      font-size: 9.8pt;
+      margin-bottom: 3px;
+      break-inside: avoid;
+    }
+
+    .res-skill-label {
+      font-weight: 700;
+    }
+
+    /* ATS Checker Drawer / Modal */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 50;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-panel);
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-banner {
+      padding: 14px;
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .check-list {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .check-item {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .check-pass {
+      background: var(--success-bg);
+      border-color: #bbf7d0;
+      color: var(--success);
+    }
+
+    .check-warn {
+      background: var(--warn-bg);
+      border-color: #fde68a;
+      color: var(--warn);
+    }
+
+    .kw-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .kw-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .kw-matched {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .kw-missing {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .editor-pane,
+      .preview-pane {
+        max-height: none;
+        border-right: none;
+      }
+      .mobile-tabs {
+        display: flex;
+      }
+      .workspace.mobile-preview .editor-pane {
+        display: none;
+      }
+      .workspace.mobile-edit .preview-pane {
+        display: none;
+      }
+      .resume-sheet {
+        padding: 28px 24px;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar {
+        padding: 0 12px;
+      }
+    }
+
+    /* Print / Save as PDF */
+    @media print {
+      @page {
+        margin: 0.45in;
+      }
+      html,
+      body {
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .topbar,
+      .mobile-tabs,
+      .editor-pane,
+      .preview-bar,
+      .drawer-backdrop,
+      .toast {
+        display: none !important;
+      }
+      .workspace,
+      .preview-pane {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="" class="brand-logo-img" />
+      <span>ITPC atsfriendly cv maker</span>
+    </div>
+
+    <div class="topbar-controls">
+      <button id="openScoreBtn" class="score-pill score-good" type="button" title="Open ATS Audit & Job Keyword Matcher">
+        <span>ATS Score: <strong id="headerScoreValue">0%</strong></span>
+      </button>
+      <button id="exportTxtBtn" class="btn btn-sm" type="button" title="Download plain-text ATS version">
+        Export .TXT
+      </button>
+      <button id="printPdfBtn" class="btn btn-primary btn-sm" type="button" title="Print or Save as PDF">
+        Download PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-tabs" id="mobileTabs">
+    <button id="tabEdit" class="active" type="button">Edit Resume</button>
+    <button id="tabPreview" type="button">Live Preview</button>
+  </div>
+
+  <main class="workspace mobile-edit" id="workspace">
+    <!-- Left Editor -->
+    <section class="editor-pane" aria-label="Resume Editor">
+      <div class="editor-toolbar">
+        <span class="editor-toolbar-title">Content &amp; Sections</span>
+        <div style="display:flex; gap:6px;">
+          <button id="loadSampleBtn" class="btn btn-sm btn-ghost" type="button">Load Jetly Minu Sample</button>
+          <button id="clearAllBtn" class="btn btn-sm btn-danger-soft" type="button">Clear</button>
+        </div>
+      </div>
+
+      <!-- 1. Personal Info -->
+      <div class="accordion open">
+        <button class="accordion-header" type="button">
+          <span>1. Personal &amp; Contact Details</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="field-grid">
+            <div class="field-group full">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" type="text" placeholder="e.g. Jetly Minu" />
+            </div>
+            <div class="field-group full">
+              <label for="headline">Target Role / Title</label>
+              <input id="headline" type="text" placeholder="e.g. Electronics and Communication Engineer" />
+            </div>
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="jetlyminu@gmail.com" />
+            </div>
+            <div class="field-group">
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="+91 8943206090" />
+            </div>
+            <div class="field-group">
+              <label for="location">Location (City, State/Country)</label>
+              <input id="location" type="text" placeholder="Kerala, India" />
+            </div>
+            <div class="field-group">
+              <label for="linkedin">LinkedIn URL</label>
+              <input id="linkedin" type="url" placeholder="linkedin.com/in/jetlyminu" />
+            </div>
+            <div class="field-group full">
+              <label for="portfolio">Portfolio / GitHub / Website</label>
+              <input id="portfolio" type="url" placeholder="github.com/Jetlyminu" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Summary -->
+      <div class="accordion open">
+        <button class="accordion-header" type="button">
+          <span>2. Professional Summary</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="field-group full">
+            <label for="summary">Summary (2–4 concise sentences with core keywords)</label>
+            <textarea id="summary" rows="4" placeholder="Electronics and Communication Engineer with experience in Python development, embedded systems, and IoT solutions..."></textarea>
+            <p class="helper-note">Tip: Mirror exact terms from the job description without keyword stuffing.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Work Experience -->
+      <div class="accordion open">
+        <button class="accordion-header" type="button">
+          <span>3. Work Experience</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div id="experienceList"></div>
+          <button id="addExperienceBtn" class="btn btn-sm" type="button">+ Add Experience</button>
+        </div>
+      </div>
+
+      <!-- 4. Education -->
+      <div class="accordion">
+        <button class="accordion-header" type="button">
+          <span>4. Education</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div id="educationList"></div>
+          <button id="addEducationBtn" class="btn btn-sm" type="button">+ Add Education</button>
+        </div>
+      </div>
+
+      <!-- 5. Skills -->
+      <div class="accordion">
+        <button class="accordion-header" type="button">
+          <span>5. Skills (Categorized for ATS)</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div id="skillsList"></div>
+          <button id="addSkillGroupBtn" class="btn btn-sm" type="button">+ Add Skill Category</button>
+          <p class="helper-note">Separate individual skills with commas so parsers index each skill cleanly.</p>
+        </div>
+      </div>
+
+      <!-- 6. Projects -->
+      <div class="accordion">
+        <button class="accordion-header" type="button">
+          <span>6. Projects</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div id="projectsList"></div>
+          <button id="addProjectBtn" class="btn btn-sm" type="button">+ Add Project</button>
+        </div>
+      </div>
+
+      <!-- 7. Certifications -->
+      <div class="accordion">
+        <button class="accordion-header" type="button">
+          <span>7. Certifications &amp; Training</span>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div id="certificationsList"></div>
+          <button id="addCertificationBtn" class="btn btn-sm" type="button">+ Add Certification</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Live Resume Preview -->
+    <section class="preview-pane" aria-label="ATS Resume Preview">
+      <div class="preview-bar">
+        <div class="preview-controls-group">
+          <select id="fontSelect" class="mini-select" aria-label="Resume Font">
+            <option value="font-arial">Font: Arial (ATS Standard)</option>
+            <option value="font-calibri">Font: Calibri</option>
+            <option value="font-georgia">Font: Georgia (Serif)</option>
+            <option value="font-times">Font: Times New Roman</option>
+          </select>
+
+          <select id="pageSizeSelect" class="mini-select" aria-label="Page Size">
+            <option value="size-a4">Page: A4</option>
+            <option value="size-letter">Page: US Letter</option>
+          </select>
+
+          <select id="densitySelect" class="mini-select" aria-label="Spacing Density">
+            <option value="normal">Spacing: Standard</option>
+            <option value="compact">Spacing: Compact</option>
+          </select>
+        </div>
+
+        <button id="copyPlainBtn" class="btn btn-sm" type="button">Copy Plain Text</button>
+      </div>
+
+      <article id="resumeSheet" class="resume-sheet font-arial size-a4" aria-label="Resume Document Preview">
+        <!-- Populated dynamically -->
+      </article>
+    </section>
+  </main>
+
+  <!-- ATS Score & Keyword Matcher Drawer -->
+  <div id="scoreDrawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <aside class="drawer">
+      <div class="drawer-header">
+        <h2 id="drawerTitle" style="font-size:1.05rem;">ATS Readiness &amp; Keyword Match</h2>
+        <button id="closeScoreBtn" class="btn btn-sm" type="button">Close</button>
+      </div>
+
+      <div class="score-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="helper-note" style="margin-top:0;">Estimated Parse &amp; Structure Score</div>
+            <div id="drawerScoreValue" class="score-big">0%</div>
+          </div>
+          <div id="drawerScoreLabel" style="font-weight:700; font-size:0.88rem;">—</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.88rem; margin-bottom:8px;">Structural &amp; Impact Checks</h3>
+      <ul id="checksList" class="check-list"></ul>
+
+      <div class="field-group">
+        <label for="jobDescInput">Target Job Description (Optional Keyword Audit)</label>
+        <textarea id="jobDescInput" rows="6" placeholder="Paste the target job description here to compare important technical and domain keywords against your resume..."></textarea>
+      </div>
+
+      <div id="keywordResults">
+        <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">
+          Matched Keywords (<span id="matchedCount">0</span>)
+        </div>
+        <div id="matchedChips" class="kw-box" style="margin-bottom:12px;"></div>
+
+        <div style="font-size:0.82rem; font-weight:700; margin-bottom:4px;">
+          Missing / Low-Frequency Keywords (<span id="missingCount">0</span>)
+        </div>
+        <div id="missingChips" class="kw-box"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "atsforge_resume_jetlyminu_v1";
+
+    const JETLYMINU_SAMPLE = {
+      personal: {
+        fullName: "Jetly Minu",
+        headline: "Electronics and Communication Engineer — Embedded Systems & IoT",
+        email: "jetlyminu@gmail.com",
+        phone: "+91 8943206090",
+        location: "Kerala, India",
+        linkedin: "linkedin.com/in/jetlyminu",
+        portfolio: "github.com/Jetlyminu"
+      },
+      summary:
+        "Electronics and Communication Engineer with experience in Python development, embedded systems, and IoT solutions. Skilled in designing and deploying hardware-software integrated systems through academic, freelance, and industry projects, with a strong foundation in Python, Embedded C, PCB design, and sensor-based systems.",
+      experience: [
+        {
+          role: "Freelance Embedded Systems, IoT Project Consultant and Workshop Facilitator",
+          company: "Independent / Workshops",
+          location: "Kerala, India",
+          start: "Feb 2023",
+          end: "Present",
+          bullets:
+            "Designed embedded systems and IoT projects using Arduino Uno, Nano, Leonardo, Mega, ESP32, and ESP8266 across sensor interfacing, motor control, wireless communication, and IoT modules.\nGuided 15+ students in project planning, coding, hardware interfacing, testing, debugging, and documentation.\nConducted hands-on Embedded Systems and IoT workshops covering Arduino, ESP development, hardware interfacing, embedded programming, and live demonstrations.\nMentored Team Follicle Fusion on a Smart Hair Comb for MYOSA 3.0 (Singapore), supporting system design, sensor integration, embedded programming, and international collaboration."
+        },
+        {
+          role: "Chairman - IEEE Computer Society",
+          company: "College of Engineering Attingal",
+          location: "Thiruvananthapuram, India",
+          start: "Jan 2024",
+          end: "Mar 2025",
+          bullets:
+            "Led IEEE Computer Society activities, coordinating workshops, hands-on sessions, and technical competitions.\nManaged student events and knowledge-sharing programs, promoting teamwork, communication, and strategic planning.\nLaunched student engagement programs, boosting workshop participation by 30%."
+        }
+      ],
+      education: [
+        {
+          degree: "B.Tech - Electronics and Communication Engineering",
+          school: "College of Engineering Attingal",
+          location: "Thiruvananthapuram, India",
+          year: "2022–2025",
+          details: "Includes B.Tech Minor in Computer Science Engineering (Machine Learning) (2022–2025)"
+        },
+        {
+          degree: "Diploma - Electronics and Communication Engineering",
+          school: "MGM Polytechnic College, Kilimanoor",
+          location: "Thiruvananthapuram, India",
+          year: "2019–2022",
+          details: ""
+        }
+      ],
+      skills: [
+        { category: "Programming Languages", items: "Python, C, C++, Embedded C, VHDL, Verilog, HTML, CSS" },
+        { category: "Embedded Systems & IoT", items: "Arduino, ESP32/ESP8266, STM32, Raspberry Pi, FPGA, Microcontrollers, UART, I2C, SPI, Firmware Development, PCB Design, Sensors, IoT Systems" },
+        { category: "Tools & Software", items: "Arduino IDE, MATLAB, Proteus, LTspice, Visual Studio, Blynk, QuestaSim" }
+      ],
+      projects: [
+        {
+          name: "Wireless Electric Vehicle Charging System (WEvCS) with Bluetooth-Controlled RC Car",
+          tech: "Embedded C, Arduino Uno R3, HC-05, L298N/L293D",
+          link: "Mar 2025",
+          bullets:
+            "Designed a wireless EV charging system using inductive power transfer for contactless battery charging.\nDeveloped a Bluetooth-controlled RC car using Arduino Uno R3 and HC-05 for wireless navigation of DC motors via L298N/L293D motor driver.\nIntegrated wireless power transmitter and receiver modules and programmed functionality in Embedded C using Arduino IDE."
+        },
+        {
+          name: "Food Serving Robot using Line Follower Robot (LFR) Method",
+          tech: "Arduino, IR Sensors, DC Motors, Motor Driver",
+          link: "Sep 2024",
+          bullets:
+            "Developed an autonomous food-serving robot using Arduino, IR sensors, DC motors, and motor driver modules.\nImplemented line-following and sensor-based navigation algorithms for accurate path tracking and motor control.\nDemonstrated applicability in indoor service automation for hotels, hospitals, and restaurants."
+        }
+      ],
+      certifications: [
+        {
+          name: "Telecom Technologies (5-day Industrial Training)",
+          issuer: "BSNL, Thiruvananthapuram",
+          year: ""
+        },
+        {
+          name: "Embedded Programming and IoT (15-day Industrial Training)",
+          issuer: "Arun Systems (QubyTech), Tirunelveli",
+          year: ""
+        }
+      ]
+    };
+
+    const EMPTY_DATA = {
+      personal: {
+        fullName: "",
+        headline: "",
+        email: "",
+        phone: "",
+        location: "",
+        linkedin: "",
+        portfolio: ""
+      },
+      summary: "",
+      experience: [],
+      education: [],
+      skills: [],
+      projects: [],
+      certifications: []
+    };
+
+    let state = loadState();
+    let jobDescriptionText = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(JETLYMINU_SAMPLE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(EMPTY_DATA),
+          ...parsed,
+          personal: { ...EMPTY_DATA.personal, ...(parsed.personal || {}) }
+        };
+      } catch {
+        return structuredClone(JETLYMINU_SAMPLE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function syncPersonalInputs() {
+      const fields = ["fullName", "headline", "email", "phone", "location", "linkedin", "portfolio"];
+      fields.forEach((key) => {
+        const el = document.getElementById(key);
+        el.value = state.personal[key] || "";
+        el.oninput = () => {
+          state.personal[key] = el.value;
+          saveState();
+          renderAll();
+        };
+      });
+
+      const sumEl = document.getElementById("summary");
+      sumEl.value = state.summary || "";
+      sumEl.oninput = () => {
+        state.summary = sumEl.value;
+        saveState();
+        renderAll();
+      };
+    }
+
+    function renderEditors() {
+      const expContainer = document.getElementById("experienceList");
+      expContainer.innerHTML = "";
+      state.experience.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="item-card-label">Experience #${idx + 1}</span>
+            <button type="button" class="btn btn-danger-soft" data-del-exp="${idx}">Remove</button>
+          </div>
+          <div class="field-grid">
+            <div class="field-group">
+              <label>Job Title</label>
+              <input type="text" data-exp="${idx}" data-field="role" value="${esc(item.role)}" placeholder="Role Title" />
+            </div>
+            <div class="field-group">
+              <label>Company / Organization</label>
+              <input type="text" data-exp="${idx}" data-field="company" value="${esc(item.company)}" placeholder="Organization Name" />
+            </div>
+            <div class="field-group">
+              <label>Start Date</label>
+              <input type="text" data-exp="${idx}" data-field="start" value="${esc(item.start)}" placeholder="Feb 2023" />
+            </div>
+            <div class="field-group">
+              <label>End Date</label>
+              <input type="text" data-exp="${idx}" data-field="end" value="${esc(item.end)}" placeholder="Present" />
+            </div>
+            <div class="field-group full">
+              <label>Location</label>
+              <input type="text" data-exp="${idx}" data-field="location" value="${esc(item.location)}" placeholder="Kerala, India" />
+            </div>
+            <div class="field-group full">
+              <label>Achievement Bullets (one per line)</label>
+              <textarea rows="4" data-exp="${idx}" data-field="bullets" placeholder="Action verb + what you built/improved + measurable outcome">${esc(item.bullets)}</textarea>
+            </div>
+          </div>
+        `;
+        expContainer.appendChild(card);
+      });
+
+      expContainer.querySelectorAll("[data-exp]").forEach((input) => {
+        input.oninput = () => {
+          const i = Number(input.dataset.exp);
+          const f = input.dataset.field;
+          state.experience[i][f] = input.value;
+          saveState();
+          renderPreviewAndScore();
+        };
+      });
+
+      expContainer.querySelectorAll("[data-del-exp]").forEach((btn) => {
+        btn.onclick = () => {
+          state.experience.splice(Number(btn.dataset.delExp), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
+      const eduContainer = document.getElementById("educationList");
+      eduContainer.innerHTML = "";
+      state.education.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="item-card-label">Education #${idx + 1}</span>
+            <button type="button" class="btn btn-danger-soft" data-del-edu="${idx}">Remove</button>
+          </div>
+          <div class="field-grid">
+            <div class="field-group full">
+              <label>Degree / Program</label>
+              <input type="text" data-edu="${idx}" data-field="degree" value="${esc(item.degree)}" placeholder="B.Tech - Electronics and Communication Engineering" />
+            </div>
+            <div class="field-group">
+              <label>Institution</label>
+              <input type="text" data-edu="${idx}" data-field="school" value="${esc(item.school)}" placeholder="Institution Name" />
+            </div>
+            <div class="field-group">
+              <label>Graduation Year</label>
+              <input type="text" data-edu="${idx}" data-field="year" value="${esc(item.year)}" placeholder="2022–2025" />
+            </div>
+            <div class="field-group full">
+              <label>Location</label>
+              <input type="text" data-edu="${idx}" data-field="location" value="${esc(item.location)}" placeholder="Thiruvananthapuram, India" />
+            </div>
+            <div class="field-group full">
+              <label>Minor / GPA / Honors / Relevant Coursework</label>
+              <input type="text" data-edu="${idx}" data-field="details" value="${esc(item.details)}" placeholder="Minor / Honors / Coursework" />
+            </div>
+          </div>
+        `;
+        eduContainer.appendChild(card);
+      });
+
+      eduContainer.querySelectorAll("[data-edu]").forEach((input) => {
+        input.oninput = () => {
+          const i = Number(input.dataset.edu);
+          const f = input.dataset.field;
+          state.education[i][f] = input.value;
+          saveState();
+          renderPreviewAndScore();
+        };
+      });
+
+      eduContainer.querySelectorAll("[data-del-edu]").forEach((btn) => {
+        btn.onclick = () => {
+          state.education.splice(Number(btn.dataset.delEdu), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
+      const skillsContainer = document.getElementById("skillsList");
+      skillsContainer.innerHTML = "";
+      state.skills.forEach((group, idx) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="item-card-label">Skill Group #${idx + 1}</span>
+            <button type="button" class="btn btn-danger-soft" data-del-skill="${idx}">Remove</button>
+          </div>
+          <div class="field-group">
+            <label>Category Label</label>
+            <input type="text" data-skill="${idx}" data-field="category" value="${esc(group.category)}" placeholder="e.g. Programming Languages" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label>Skills (comma-separated)</label>
+            <input type="text" data-skill="${idx}" data-field="items" value="${esc(group.items)}" placeholder="Python, C, C++, Embedded C" />
+          </div>
+        `;
+        skillsContainer.appendChild(card);
+      });
+
+      skillsContainer.querySelectorAll("[data-skill]").forEach((input) => {
+        input.oninput = () => {
+          const i = Number(input.dataset.skill);
+          const f = input.dataset.field;
+          state.skills[i][f] = input.value;
+          saveState();
+          renderPreviewAndScore();
+        };
+      });
+
+      skillsContainer.querySelectorAll("[data-del-skill]").forEach((btn) => {
+        btn.onclick = () => {
+          state.skills.splice(Number(btn.dataset.delSkill), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
+      const projContainer = document.getElementById("projectsList");
+      projContainer.innerHTML = "";
+      state.projects.forEach((proj, idx) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="item-card-label">Project #${idx + 1}</span>
+            <button type="button" class="btn btn-danger-soft" data-del-proj="${idx}">Remove</button>
+          </div>
+          <div class="field-grid">
+            <div class="field-group">
+              <label>Project Title</label>
+              <input type="text" data-proj="${idx}" data-field="name" value="${esc(proj.name)}" placeholder="Project Name" />
+            </div>
+            <div class="field-group">
+              <label>Tech Stack</label>
+              <input type="text" data-proj="${idx}" data-field="tech" value="${esc(proj.tech)}" placeholder="Arduino, Embedded C, ESP32" />
+            </div>
+            <div class="field-group full">
+              <label>Date / Repository / Demo Link</label>
+              <input type="text" data-proj="${idx}" data-field="link" value="${esc(proj.link)}" placeholder="Mar 2025 or github.com/Jetlyminu/repo" />
+            </div>
+            <div class="field-group full">
+              <label>Key Highlights (one per line)</label>
+              <textarea rows="3" data-proj="${idx}" data-field="bullets" placeholder="Describe architecture, hardware/software integration, or impact">${esc(proj.bullets)}</textarea>
+            </div>
+          </div>
+        `;
+        projContainer.appendChild(card);
+      });
+
+      projContainer.querySelectorAll("[data-proj]").forEach((input) => {
+        input.oninput = () => {
+          const i = Number(input.dataset.proj);
+          const f = input.dataset.field;
+          state.projects[i][f] = input.value;
+          saveState();
+          renderPreviewAndScore();
+        };
+      });
+
+      projContainer.querySelectorAll("[data-del-proj]").forEach((btn) => {
+        btn.onclick = () => {
+          state.projects.splice(Number(btn.dataset.delProj), 1);
+          saveState();
+          renderAll();
+        };
+      });
+
+      const certContainer = document.getElementById("certificationsList");
+      certContainer.innerHTML = "";
+      state.certifications.forEach((cert, idx) => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+        card.innerHTML = `
+          <div class="item-card-top">
+            <span class="item-card-label">Certification / Training #${idx + 1}</span>
+            <button type="button" class="btn btn-danger-soft" data-del-cert="${idx}">Remove</button>
+          </div>
+          <div class="field-grid">
+            <div class="field-group full">
+              <label>Certification / Training Name</label>
+              <input type="text" data-cert="${idx}" data-field="name" value="${esc(cert.name)}" placeholder="Embedded Programming and IoT" />
+            </div>
+            <div class="field-group">
+              <label>Issuing Organization</label>
+              <input type="text" data-cert="${idx}" data-field="issuer" value="${esc(cert.issuer)}" placeholder="Organization" />
+            </div>
+            <div class="field-group">
+              <label>Year / Duration</label>
+              <input type="text" data-cert="${idx}" data-field="year" value="${esc(cert.year)}" placeholder="2025" />
+            </div>
+          </div>
+        `;
+        certContainer.appendChild(card);
+      });
+
+      certContainer.querySelectorAll("[data-cert]").forEach((input) => {
+        input.oninput = () => {
+          const i = Number(input.dataset.cert);
+          const f = input.dataset.field;
+          state.certifications[i][f] = input.value;
+          saveState();
+          renderPreviewAndScore();
+        };
+      });
+
+      certContainer.querySelectorAll("[data-del-cert]").forEach((btn) => {
+        btn.onclick = () => {
+          state.certifications.splice(Number(btn.dataset.delCert), 1);
+          saveState();
+          renderAll();
+        };
+      });
+    }
+
+    function splitBullets(raw) {
+      return String(raw || "")
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[\s•\-*]+/, "").trim())
+        .filter(Boolean);
+    }
+
+    function renderResumePreview() {
+      const p = state.personal;
+      const contactParts = [p.location, p.email, p.phone, p.linkedin, p.portfolio]
+        .map((s) => (s || "").trim())
+        .filter(Boolean);
+
+      let html = `
+        <div class="res-header">
+          <div class="res-name">${esc(p.fullName || "YOUR NAME")}</div>
+          ${p.headline ? `<div class="res-headline">${esc(p.headline)}</div>` : ""}
+          ${contactParts.length ? `<div class="res-contact">${contactParts.map(esc).join("  |  ")}</div>` : ""}
+        </div>
+      `;
+
+      if ((state.summary || "").trim()) {
+        html += `
+          <section class="res-section">
+            <h2 class="res-section-title">SUMMARY</h2>
+            <p class="res-summary">${esc(state.summary.trim())}</p>
+          </section>
+        `;
+      }
+
+      const validExp = state.experience.filter(
+        (e) => e.role || e.company || e.bullets
+      );
+      if (validExp.length) {
+        html += `<section class="res-section"><h2 class="res-section-title">EXPERIENCE</h2>`;
+        validExp.forEach((e) => {
+          const dateRange = [e.start, e.end].filter(Boolean).join(" – ");
+          const subParts = [e.company, e.location].filter(Boolean).join(" — ");
+          const bullets = splitBullets(e.bullets);
+          html += `
+            <div class="res-entry">
+              <div class="res-entry-top">
+                <span class="res-entry-role">${esc(e.role || "Role")}</span>
+                <span class="res-entry-date">${esc(dateRange)}</span>
+              </div>
+              ${subParts ? `<div class="res-entry-sub">${esc(subParts)}</div>` : ""}
+              ${
+                bullets.length
+                  ? `<ul class="res-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+                  : ""
+              }
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      const validSkills = state.skills.filter((s) => (s.category || "").trim() || (s.items || "").trim());
+      if (validSkills.length) {
+        html += `<section class="res-section"><h2 class="res-section-title">SKILLS</h2>`;
+        validSkills.forEach((s) => {
+          html += `
+            <div class="res-skill-line">
+              ${s.category ? `<span class="res-skill-label">${esc(s.category)}: </span>` : ""}
+              <span>${esc(s.items)}</span>
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      const validProj = state.projects.filter((pr) => pr.name || pr.tech || pr.bullets);
+      if (validProj.length) {
+        html += `<section class="res-section"><h2 class="res-section-title">PROJECTS</h2>`;
+        validProj.forEach((pr) => {
+          const titleLine = [pr.name, pr.tech ? `(${pr.tech})` : ""].filter(Boolean).join(" ");
+          const bullets = splitBullets(pr.bullets);
+          html += `
+            <div class="res-entry">
+              <div class="res-entry-top">
+                <span class="res-entry-role">${esc(titleLine)}</span>
+                <span class="res-entry-date">${esc(pr.link || "")}</span>
+              </div>
+              ${
+                bullets.length
+                  ? `<ul class="res-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`
+                  : ""
+              }
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      const validEdu = state.education.filter((ed) => ed.degree || ed.school);
+      if (validEdu.length) {
+        html += `<section class="res-section"><h2 class="res-section-title">EDUCATION</h2>`;
+        validEdu.forEach((ed) => {
+          const subLine = [ed.school, ed.location].filter(Boolean).join(" — ");
+          html += `
+            <div class="res-entry">
+              <div class="res-entry-top">
+                <span class="res-entry-role">${esc(ed.degree || "Degree")}</span>
+                <span class="res-entry-date">${esc(ed.year || "")}</span>
+              </div>
+              ${subLine ? `<div class="res-entry-sub">${esc(subLine)}</div>` : ""}
+              ${ed.details ? `<div class="res-entry-sub">${esc(ed.details)}</div>` : ""}
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      const validCerts = state.certifications.filter((c) => c.name || c.issuer);
+      if (validCerts.length) {
+        html += `<section class="res-section"><h2 class="res-section-title">CERTIFICATIONS &amp; TRAINING</h2>`;
+        validCerts.forEach((c) => {
+          const line = [c.name, c.issuer, c.year].filter(Boolean).join(" — ");
+          html += `<div class="res-skill-line">${esc(line)}</div>`;
+        });
+        html += `</section>`;
+      }
+
+      document.getElementById("resumeSheet").innerHTML = html;
+    }
+
+    function buildPlainText() {
+      const p = state.personal;
+      const lines = [];
+      if (p.fullName) lines.push(p.fullName.toUpperCase());
+      if (p.headline) lines.push(p.headline);
+      const contact = [p.location, p.email, p.phone, p.linkedin, p.portfolio].filter(Boolean).join(" | ");
+      if (contact) lines.push(contact);
+
+      if ((state.summary || "").trim()) {
+        lines.push("", "SUMMARY", state.summary.trim());
+      }
+
+      const validExp = state.experience.filter((e) => e.role || e.company || e.bullets);
+      if (validExp.length) {
+        lines.push("", "EXPERIENCE");
+        validExp.forEach((e) => {
+          const dates = [e.start, e.end].filter(Boolean).join(" - ");
+          lines.push(`${e.role || "Role"}${dates ? ` (${dates})` : ""}`);
+          const sub = [e.company, e.location].filter(Boolean).join(" - ");
+          if (sub) lines.push(sub);
+          splitBullets(e.bullets).forEach((b) => lines.push(`- ${b}`));
+          lines.push("");
+        });
+      }
+
+      const validSkills = state.skills.filter((s) => s.category || s.items);
+      if (validSkills.length) {
+        lines.push("SKILLS");
+        validSkills.forEach((s) => {
+          lines.push(`${s.category ? `${s.category}: ` : ""}${s.items || ""}`);
+        });
+        lines.push("");
+      }
+
+      const validProj = state.projects.filter((pr) => pr.name || pr.tech || pr.bullets);
+      if (validProj.length) {
+        lines.push("PROJECTS");
+        validProj.forEach((pr) => {
+          lines.push(`${pr.name || "Project"}${pr.tech ? ` | ${pr.tech}` : ""}${pr.link ? ` | ${pr.link}` : ""}`);
+          splitBullets(pr.bullets).forEach((b) => lines.push(`- ${b}`));
+        });
+        lines.push("");
+      }
+
+      const validEdu = state.education.filter((ed) => ed.degree || ed.school);
+      if (validEdu.length) {
+        lines.push("EDUCATION");
+        validEdu.forEach((ed) => {
+          lines.push(`${ed.degree || "Degree"}${ed.year ? ` (${ed.year})` : ""}`);
+          const sub = [ed.school, ed.location].filter(Boolean).join(" - ");
+          if (sub) lines.push(sub);
+          if (ed.details) lines.push(ed.details);
+        });
+        lines.push("");
+      }
+
+      const validCerts = state.certifications.filter((c) => c.name || c.issuer);
+      if (validCerts.length) {
+        lines.push("CERTIFICATIONS & TRAINING");
+        validCerts.forEach((c) => {
+          lines.push([c.name, c.issuer, c.year].filter(Boolean).join(" - "));
+        });
+      }
+
+      return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    function evaluateATS() {
+      const plain = buildPlainText();
+      const words = plain.split(/\s+/).filter(Boolean);
+      const wordCount = words.length;
+
+      const allBullets = [
+        ...state.experience.flatMap((e) => splitBullets(e.bullets)),
+        ...state.projects.flatMap((pr) => splitBullets(pr.bullets))
+      ];
+
+      const metricsCount = allBullets.filter((b) => /(\d+%|\$\d+|\b\d+[xX]\b|\b\d{2,}\b)/.test(b)).length;
+      const actionVerbs = /^(built|architected|designed|developed|led|reduced|improved|increased|automated|optimized|implemented|launched|delivered|migrated|created|streamlined|engineered|managed|mentored|scaled|guided|conducted)\b/i;
+      const actionBulletCount = allBullets.filter((b) => actionVerbs.test(b.trim())).length;
+
+      const skillTokens = state.skills
+        .flatMap((s) => String(s.items || "").split(","))
+        .map((t) => t.trim().toLowerCase())
+        .filter((t) => t.length >= 2);
+
+      const checks = [
+        {
+          pass: Boolean((state.personal.fullName || "").trim() && (state.personal.email || "").trim() && (state.personal.phone || "").trim()),
+          text: "Complete contact header (Name, Email, Phone) in standard text flow.",
+          points: 20
+        },
+        {
+          pass: (state.summary || "").trim().length >= 60,
+          text: "Includes a clear Summary section to anchor target role keywords.",
+          points: 15
+        },
+        {
+          pass: state.experience.length > 0 && allBullets.length >= 3,
+          text: "Work Experience includes structured bullet points for role clarity.",
+          points: 20
+        },
+        {
+          pass: metricsCount >= Math.min(2, Math.max(1, allBullets.length)),
+          text: `Quantifiable metrics detected in ${metricsCount} bullet(s) (%, $, scale, or numbers).`,
+          points: 20
+        },
+        {
+          pass: actionBulletCount >= Math.min(2, Math.max(1, allBullets.length)),
+          text: `${actionBulletCount} of ${allBullets.length || 0} bullets start with strong action verbs.`,
+          points: 15
+        },
+        {
+          pass: skillTokens.length >= 5 && wordCount >= 180 && wordCount <= 1100,
+          text: `Balanced length (${wordCount} words) and ${skillTokens.length} parsed skill entries.`,
+          points: 10
+        }
+      ];
+
+      const score = checks.reduce((acc, c) => acc + (c.pass ? c.points : 0), 0);
+
+      const pill = document.getElementById("openScoreBtn");
+      document.getElementById("headerScoreValue").textContent = `${score}%`;
+      pill.classList.remove("score-good", "score-mid", "score-low");
+      if (score >= 80) pill.classList.add("score-good");
+      else if (score >= 55) pill.classList.add("score-mid");
+      else pill.classList.add("score-low");
+
+      document.getElementById("drawerScoreValue").textContent = `${score}%`;
+      document.getElementById("drawerScoreLabel").textContent =
+        score >= 80 ? "Strong ATS Structure" : score >= 55 ? "Good — Needs Polish" : "Needs Key Sections";
+
+      const checkListEl = document.getElementById("checksList");
+      checkListEl.innerHTML = checks
+        .map(
+          (c) => `
+          <li class="check-item ${c.pass ? "check-pass" : "check-warn"}">
+            <span>${c.pass ? "✓" : "!"}</span>
+            <span>${esc(c.text)}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      renderKeywordAudit(plain.toLowerCase());
+    }
+
+    const STOP_WORDS = new Set([
+      "about","above","across","after","again","against","all","also","among","and","any","are","as","at",
+      "be","because","been","before","being","below","between","both","but","by","can","could","did","do",
+      "does","doing","down","during","each","either","for","from","further","get","got","had","has","have",
+      "having","he","her","here","hers","herself","him","himself","his","how","if","in","into","is","it",
+      "its","itself","just","like","make","many","may","me","might","more","most","much","must","my","myself",
+      "need","no","nor","not","now","of","off","on","once","only","or","other","ought","our","ours","ourselves",
+      "out","over","own","same","she","should","so","some","such","than","that","the","their","theirs","them",
+      "themselves","then","there","these","they","this","those","through","to","too","under","until","up",
+      "very","was","we","were","what","when","where","which","while","who","whom","why","will","with","would",
+      "you","your","yours","yourself","yourselves","role","team","work","working","years","experience","strong",
+      "ability","using","use","across","within","including","high","level","join","seeking","looking"
+    ]);
+
+    function renderKeywordAudit(resumeLower) {
+      const matchedEl = document.getElementById("matchedChips");
+      const missingEl = document.getElementById("missingChips");
+      const matchedCountEl = document.getElementById("matchedCount");
+      const missingCountEl = document.getElementById("missingCount");
+
+      if (!jobDescriptionText.trim()) {
+        matchedCountEl.textContent = "0";
+        missingCountEl.textContent = "0";
+        matchedEl.innerHTML = `<span class="helper-note" style="margin:0;">Paste a job description above to analyze keyword alignment.</span>`;
+        missingEl.innerHTML = "";
+        return;
+      }
+
+      const freq = new Map();
+      const tokens = jobDescriptionText
+        .toLowerCase()
+        .match(/[a-z0-9+#.]{2,}/g) || [];
+
+      for (const rawTok of tokens) {
+        const tok = rawTok.replace(/^[.,]+|[.,]+$/g, "");
+        if (tok.length < 2 || STOP_WORDS.has(tok) || /^\d+$/.test(tok)) continue;
+        freq.set(tok, (freq.get(tok) || 0) + 1);
+      }
+
+      const topKeywords = [...freq.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 24)
+        .map(([word]) => word);
+
+      const matched = topKeywords.filter((w) => resumeLower.includes(w));
+      const missing = topKeywords.filter((w) => !resumeLower.includes(w));
+
+      matchedCountEl.textContent = String(matched.length);
+      missingCountEl.textContent = String(missing.length);
+
+      matchedEl.innerHTML = matched.length
+        ? matched.map((w) => `<span class="kw-chip kw-matched">${esc(w)}</span>`).join("")
+        : `<span class="helper-note" style="margin:0;">No priority keywords matched yet.</span>`;
+
+      missingEl.innerHTML = missing.length
+        ? missing.map((w) => `<span class="kw-chip kw-missing">${esc(w)}</span>`).join("")
+        : `<span class="helper-note" style="margin:0;">All top job description keywords appear in your resume.</span>`;
+    }
+
+    function renderPreviewAndScore() {
+      renderResumePreview();
+      evaluateATS();
+    }
+
+    function renderAll() {
+      syncPersonalInputs();
+      renderEditors();
+      renderPreviewAndScore();
+    }
+
+    document.getElementById("addExperienceBtn").onclick = () => {
+      state.experience.push({ role: "", company: "", location: "", start: "", end: "", bullets: "" });
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("addEducationBtn").onclick = () => {
+      state.education.push({ degree: "", school: "", location: "", year: "", details: "" });
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("addSkillGroupBtn").onclick = () => {
+      state.skills.push({ category: "", items: "" });
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("addProjectBtn").onclick = () => {
+      state.projects.push({ name: "", tech: "", link: "", bullets: "" });
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("addCertificationBtn").onclick = () => {
+      state.certifications.push({ name: "", issuer: "", year: "" });
+      saveState();
+      renderAll();
+    };
+
+    document.getElementById("loadSampleBtn").onclick = () => {
+      state = structuredClone(JETLYMINU_SAMPLE);
+      saveState();
+      renderAll();
+      showToast("Jetly Minu sample resume loaded");
+    };
+
+    document.getElementById("clearAllBtn").onclick = () => {
+      if (!confirm("Clear all resume fields?")) return;
+      state = structuredClone(EMPTY_DATA);
+      saveState();
+      renderAll();
+      showToast("Resume cleared");
+    };
+
+    document.getElementById("printPdfBtn").onclick = () => {
+      renderResumePreview();
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    };
+
+    document.getElementById("exportTxtBtn").onclick = () => {
+      const txt = buildPlainText();
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const baseName = (state.personal.fullName || "jetly-minu")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "resume";
+      a.href = url;
+      a.download = `${baseName}-ats.txt`;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 150);
+      showToast("Exported plain-text resume (.TXT)");
+    };
+
+    document.getElementById("copyPlainBtn").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(buildPlainText());
+        showToast("Plain text copied to clipboard");
+      } catch {
+        showToast("Could not access clipboard");
+      }
+    };
+
+    const sheet = document.getElementById("resumeSheet");
+    document.getElementById("fontSelect").onchange = (e) => {
+      sheet.classList.remove("font-arial", "font-calibri", "font-georgia", "font-times");
+      sheet.classList.add(e.target.value);
+    };
+
+    document.getElementById("pageSizeSelect").onchange = (e) => {
+      sheet.classList.remove("size-a4", "size-letter");
+      sheet.classList.add(e.target.value);
+    };
+
+    document.getElementById("densitySelect").onchange = (e) => {
+      sheet.classList.toggle("compact", e.target.value === "compact");
+    };
+
+    document.querySelectorAll(".accordion-header").forEach((btn) => {
+      btn.onclick = () => {
+        btn.parentElement.classList.toggle("open");
+      };
+    });
+
+    const workspace = document.getElementById("workspace");
+    const tabEdit = document.getElementById("tabEdit");
+    const tabPreview = document.getElementById("tabPreview");
+    tabEdit.onclick = () => {
+      workspace.classList.remove("mobile-preview");
+      workspace.classList.add("mobile-edit");
+      tabEdit.classList.add("active");
+      tabPreview.classList.remove("active");
+    };
+    tabPreview.onclick = () => {
+      workspace.classList.remove("mobile-edit");
+      workspace.classList.add("mobile-preview");
+      tabPreview.classList.add("active");
+      tabEdit.classList.remove("active");
+    };
+
+    const drawerBackdrop = document.getElementById("scoreDrawerBackdrop");
+    document.getElementById("openScoreBtn").onclick = () => {
+      evaluateATS();
+      drawerBackdrop.classList.add("open");
+    };
+    document.getElementById("closeScoreBtn").onclick = () => {
+      drawerBackdrop.classList.remove("open");
+    };
+    drawerBackdrop.onclick = (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
+    };
+    document.getElementById("jobDescInput").oninput = (e) => {
+      jobDescriptionText = e.target.value;
+      evaluateATS();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
